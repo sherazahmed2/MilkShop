@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milk Shop - Freshness You Can Taste</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="milk-bottle">
+            <div class="milk-fill"></div>
+        </div>
+        <p>Pouring Freshness...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-cow"></i> MilkShop
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <!-- Cart Icon -->
+                <li class="cart-icon-wrapper">
+                    <a href="#" id="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span
+                            id="cart-count">0</span></a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items injected here -->
+            <p class="empty-cart-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-block">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout Details</h3>
+                <button id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="cust-name" required placeholder="Ali Ahmed">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="cust-phone" required placeholder="0300 1234567">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="cust-address" required placeholder="House #, Street, Area..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Place Order on WhatsApp <i
+                            class="fa-brands fa-whatsapp"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title" data-aos="fade-up">Freshness You Can Taste Every Day!</h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">Pure Milk • Fresh Lassi • Desi Taste</p>
+            <a href="https://wa.me/923001234567?text=Assalamualaikum,%20I%20want%20to%20order%20from%20MilkShop."
+                target="_blank" class="btn btn-primary cta-button" data-aos="fade-up" data-aos-delay="400">
+                <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+            </a>
+        </div>
+        <div class="hero-scroll-down">
+            <a href="#products">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Fresh Products</h2>
+            <div class="section-underline"></div>
+            <p class="section-desc">Straight from the farm to your table.</p>
+
+            <div class="products-grid" id="product-grid">
+                <!-- Products will be injected here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Info Section -->
+    <section id="about" class="features-section">
+        <div class="container features-container">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-bottle-droplet"></i>
+                </div>
+                <h3>100% Pure</h3>
+                <p>No additives, just pure, fresh milk directly from our dairy farm.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3>Daily Delivery</h3>
+                <p>Fresh delivery every morning to ensure you start your day right.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+                <h3>Quality Tested</h3>
+                <p>Regularly tested for purity and quality standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (Parallax) -->
+    <section class="testimonials-section">
+        <div class="parallax-bg"></div>
+        <div class="container">
+            <h2 class="section-title text-white">What Our Customers Say</h2>
+            <div class="section-underline bg-white"></div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <p>"The milk is absolutely fresh and the delivery is always on time. Highly recommended!"</p>
+                    <div class="customer-info">
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100"
+                            alt="Customer">
+                        <h4>Ahmed Khan</h4>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p>"Best Desi Ghee in town. Reminds me of my village home. Pure and authentic taste."</p>
+                    <div class="customer-info">
+                        <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100"
+                            alt="Customer">
+                        <h4>Sara Ali</h4>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p>"I love their brown bread and fresh butter. Perfect customized breakfast combo!"</p>
+                    <div class="customer-info">
+                        <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100"
+                            alt="Customer">
+                        <h4>Usman Z.</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" data-aos="fade-up">
+        <div class="container newsletter-container">
+            <div class="newsletter-content">
+                <h3>Get Daily Milk Rates</h3>
+                <p>Subscribe to receive daily price updates and special offers directly on WhatsApp.</p>
+            </div>
+            <form class="newsletter-form">
+                <div class="input-group">
+                    <input type="tel" placeholder="Enter WhatsApp Number" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>MilkShop</h3>
+                <p>Bringing nature's goodness to your doorstep. Experience the taste of purity.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> +92 300 123 4567</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@milkshop.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Shop #1, Main Market, Lahore</li>
+                </ul>
+            </div>
+            <div class="footer-col" style="min-height: 200px;">
+                <!-- Google Map Embed Placeholder -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13606.31952200232!2d74.3039678!3d31.5203696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc2024d32671c8a!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1629897654321!5m2!1sen!2s"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MilkShop. All rights reserved. Designed with <i class="fa-solid fa-heart"></i></p>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="back-to-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
